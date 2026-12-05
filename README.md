@@ -9,7 +9,7 @@ Skill para o Claude Code que:
 ## Instalar
 
 ```bash
-git clone https://github.com/<seu-usuario>/skill-funil-quiz-saude.git
+git clone https://github.com/mandarrari-del/skill-funil-quiz-saude.git
 mkdir -p ~/.claude/skills
 cp -R skill-funil-quiz-saude/funil-quiz-saude ~/.claude/skills/
 ```
