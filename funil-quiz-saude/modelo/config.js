@@ -20,6 +20,24 @@ window.CONFIG = {
     { id: "p6", nome: "6 meses", preco: 97.00, de: null, parcelas: 12, itens: ["Tudo do plano de 3 meses", "Programa de manutenção"], checkout: "" }
   ],
 
+  // Página de vendas (tela final). Listas vazias não aparecem.
+  oferta: {
+    duracao: "Programa de 21 dias",
+    recebe: [
+      { t: "Plano diário guiado", d: "Exercícios de 10 minutos em vídeo, no celular." },
+      { t: "Ajuste ao seu perfil", d: "O plano muda conforme as suas respostas." },
+      { t: "Acompanhamento do progresso", d: "Marque cada dia e veja sua evolução." }
+    ],
+    bonus: [{ t: "Guia de alongamentos", d: "Para fazer antes de dormir." }],
+    depoimentos: [],                  // SÓ depoimentos reais e autorizados: { t: "texto", nome: "Maria, 58" }
+    faq: [
+      { p: "Preciso de algum equipamento?", r: "Não. Tudo é feito em casa, com uma cadeira." },
+      { p: "Como recebo o acesso?", r: "Logo após o pagamento, pelo e-mail que você cadastrou." },
+      { p: "E se não funcionar para mim?", r: "Você tem a garantia: devolvemos 100% do valor." },
+      { p: "Substitui o meu médico?", r: "Não. O programa complementa o acompanhamento profissional." }
+    ]
+  },
+
   vsl: { src: "", capa: "" },         // vídeo da VSL (mp4) e imagem de capa; vazio = pula a VSL
 
   rodape: {

@@ -74,6 +74,9 @@
     multipla: p => `<h1>${esc(txt(p.titulo))}</h1>${p.sub ? `<p class="sub">${esc(txt(p.sub))}</p>` : ""}<div class="ops">${opcoes(p, true)}</div><button class="cta" data-multi-ok>Continuar</button>`,
     escala: p => `<h1>${esc(txt(p.titulo))}</h1><blockquote>${esc(txt(p.frase))}</blockquote><div class="escala">${[1, 2, 3, 4, 5].map(n => `<button class="op" data-op="${n}">${n}</button>`).join("")}</div><div class="legenda"><span>Discordo</span><span>Concordo</span></div>`,
     info: p => `${p.img ? `<img class="foto" src="${esc(p.img)}" alt="">` : ""}<h1>${esc(txt(p.titulo))}</h1><p>${esc(txt(p.texto))}</p>${p.fonte ? `<small class="fonte">${esc(p.fonte)}</small>` : ""}<button class="cta" data-seguir>Continuar</button>`,
+    numero: p => `<h1>${esc(txt(p.titulo))}</h1><div class="numero"><b data-conta="${p.valor}">0</b>${esc(p.sufixo || "")}</div><p>${esc(txt(p.texto))}</p>${p.fonte ? `<small class="fonte">${esc(p.fonte)}</small>` : ""}<button class="cta" data-seguir>Continuar</button>`,
+    hotspots: p => `<h1>${esc(txt(p.titulo))}</h1><p class="sub">${esc(txt(p.sub || "Toque nos pontos"))}</p><div class="hot"><img src="${esc(p.img)}" alt="">${p.pontos.map((pt, k) => `<button class="ponto" data-ponto="${k}" style="left:${pt.x}%;top:${pt.y}%" aria-label="${esc(pt.titulo)}"></button>`).join("")}</div><div class="hot-info" data-hotinfo><strong>${esc(p.pontos[0].titulo)}</strong><p>${esc(txt(p.pontos[0].texto))}</p></div><button class="cta" data-seguir>Continuar</button>`,
+    comparar: p => `<h1>${esc(txt(p.titulo))}</h1>${p.sub ? `<p class="sub">${esc(txt(p.sub))}</p>` : ""}<div class="comp" data-comp><img src="${esc(p.depois)}" alt=""><div class="comp-antes"><img src="${esc(p.antes)}" alt=""></div><span class="comp-r e">${esc(p.rotulos ? p.rotulos[0] : "Antes")}</span><span class="comp-r d">${esc(p.rotulos ? p.rotulos[1] : "Depois")}</span><input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar"></div><button class="cta" data-seguir>Continuar</button>`,
     carregando: p => `<h1>${esc(txt(p.titulo))}</h1><div class="carga"><i></i></div><p class="sub" data-pct>0%</p>`,
     captura: p => `<h1>${esc(txt(p.titulo))}</h1><p class="sub">${esc(txt(p.sub))}</p>
       <form data-captura><input name="nome" placeholder="Seu primeiro nome" autocomplete="given-name" required>
@@ -82,11 +85,23 @@
     mapa: p => `<h1>${esc(txt(p.titulo))}</h1><div class="perfil"><small>Seu perfil</small><strong>${esc(p.perfil)}</strong></div><p>${esc(txt(p.texto))}</p>${p.medos && E.r.medo ? `<p class="medo">${esc(p.medos[E.r.medo] || "")}</p>` : ""}<button class="cta" data-seguir>Ver meu plano</button>`,
     projecao: p => `<h1>${esc(txt(p.titulo))}</h1><div class="grafico"><svg viewBox="0 0 300 140"><path d="M10 120 C 90 115, 150 80, 290 20" fill="none" stroke="var(--destaque)" stroke-width="5" stroke-linecap="round"/><circle cx="290" cy="20" r="8" fill="var(--destaque)"/></svg></div><p>${esc(txt(p.texto))}</p><small class="fonte">Resultados variam de pessoa para pessoa.</small><button class="cta" data-seguir>Continuar</button>`,
     vsl: p => C.vsl.src ? `<h1>${esc(txt(p.titulo))}</h1><video src="${esc(C.vsl.src)}" poster="${esc(C.vsl.capa)}" controls playsinline preload="metadata"></video><button class="cta" data-seguir>Quero meu plano</button>` : "",
-    oferta: p => `<h1>${esc(txt(p.titulo))}</h1><div class="planos">${C.planos.map(pl => `
+    oferta: p => {
+      const O = C.oferta || {}; const mapa = P.find(x => x.tipo === "mapa");
+      const planos = `<div class="planos" id="planos">${C.planos.map(pl => `
       <button class="plano ${pl.destaque ? "on" : ""}" data-plano="${pl.id}">${pl.selo ? `<em>${esc(pl.selo)}</em>` : ""}
       <b>${esc(pl.nome)}</b>${pl.de ? `<s>${brl(pl.de)}</s>` : ""}<span class="preco">${brl(pl.preco)}</span>
-      <small>ou ${pl.parcelas}x no cartão · Pix sem taxa</small><ul>${pl.itens.map(i => `<li>${esc(i)}</li>`).join("")}</ul></button>`).join("")}</div>
-      <div class="garantia"><strong>${esc(C.garantia.nome)}</strong><p>${esc(C.garantia.texto)}</p></div>`
+      <small>ou ${pl.parcelas}x no cartão · Pix sem taxa</small><ul>${pl.itens.map(i => `<li>${esc(i)}</li>`).join("")}</ul><span class="plano-cta">Escolher este plano</span></button>`).join("")}</div>`;
+      return `<section class="resumo"><small>${E.r.nome ? esc(txt("{nome}, seu plano está pronto")) : "Seu plano está pronto"}</small>
+        <h1>${esc(txt(p.titulo))}</h1>${mapa ? `<div class="perfil"><small>Seu perfil</small><strong>${esc(mapa.perfil)}</strong></div>` : ""}
+        <ul class="chips"><li>${esc(txt("{tempo} min por dia"))}</li>${O.duracao ? `<li>${esc(O.duracao)}</li>` : ""}<li>Feito em casa</li></ul></section>
+        ${planos}
+        ${O.recebe && O.recebe.length ? `<section><h2>O que você recebe</h2><ul class="lista">${O.recebe.map(r => `<li><b>${esc(r.t)}</b>${r.d ? `<span>${esc(r.d)}</span>` : ""}</li>`).join("")}</ul></section>` : ""}
+        ${O.bonus && O.bonus.length ? `<section><h2>Bônus</h2><ul class="lista bonus">${O.bonus.map(r => `<li><b>${esc(r.t)}</b>${r.d ? `<span>${esc(r.d)}</span>` : ""}</li>`).join("")}</ul></section>` : ""}
+        ${O.depoimentos && O.depoimentos.length ? `<section><h2>Quem já fez</h2>${O.depoimentos.map(d => `<blockquote>${esc(d.t)}<cite>${esc(d.nome)}</cite></blockquote>`).join("")}</section>` : ""}
+        <section class="garantia"><strong>${esc(C.garantia.nome)}</strong><p>${esc(C.garantia.texto)}</p></section>
+        ${O.faq && O.faq.length ? `<section><h2>Perguntas frequentes</h2>${O.faq.map(f => `<details><summary>${esc(f.p)}</summary><p>${esc(f.r)}</p></details>`).join("")}</section>` : ""}
+        <button class="cta fixo" data-ir-planos>Quero meu plano</button>`;
+    }
   };
 
   function render() {
@@ -95,11 +110,18 @@
     $app.innerHTML = moldura(p, R[p.tipo](p)) + rodape();
     if (p === visiveis()[0]) fbq("track", "ViewContent", { content_name: "inicio" });
     if (p.tipo === "carregando") carregar(p);
+    if (p.tipo === "numero") contar($app.querySelector("[data-conta]"));
+    if (p.tipo === "comparar") { const c = $app.querySelector("[data-comp]"), r = c.querySelector("input"); const f = () => c.style.setProperty("--x", r.value + "%"); r.addEventListener("input", f); f(); }
     if (p.tipo === "oferta") fbq("track", "ViewContent", { content_name: "oferta" });
   }
   function rodape() {
     const r = C.rodape;
     return `<footer>${r.aviso ? `<p>${esc(r.aviso)}</p>` : ""}<p>${r.empresa ? esc(r.empresa) + " · " : ""}<a href="${r.termos}">Termos</a> · <a href="${r.privacidade}">Privacidade</a> · <a href="${r.reembolso}">Reembolso</a></p></footer>`;
+  }
+  function contar(el) {
+    const alvo = parseFloat(el.dataset.conta), dec = String(el.dataset.conta).includes(".") ? 1 : 0, t0 = performance.now();
+    const passo = now => { const k = Math.min(1, (now - t0) / 1400), v = alvo * (1 - Math.pow(1 - k, 3)); el.textContent = v.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
   }
   function carregar(p) {
     let pct = 0, perguntou = false; const el = $app.querySelector(".carga i"), tx = $app.querySelector("[data-pct]");
@@ -122,6 +144,11 @@
     const p = P[E.i]; const b = e.target.closest("button"); if (!b) return;
     if (b.hasAttribute("data-volta")) return voltar();
     if (b.hasAttribute("data-seguir")) return ir(1);
+    if (b.hasAttribute("data-ir-planos")) return document.getElementById("planos").scrollIntoView({ behavior: "smooth" });
+    if (b.dataset.ponto !== undefined) {
+      const pt = p.pontos[+b.dataset.ponto]; $app.querySelectorAll(".ponto").forEach(x => x.classList.toggle("on", x === b));
+      $app.querySelector("[data-hotinfo]").innerHTML = `<strong>${esc(pt.titulo)}</strong><p>${esc(txt(pt.texto))}</p>`; return;
+    }
     if (b.dataset.op && b.hasAttribute("data-multi")) return b.classList.toggle("on");
     if (b.hasAttribute("data-multi-ok")) {
       const sel = [...$app.querySelectorAll(".op.on")].map(x => x.dataset.op); if (!sel.length) return;

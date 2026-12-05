@@ -1,5 +1,6 @@
 // AS TELAS DO QUIZ: cada item é uma tela. Troque pelo roteiro da Fase 2/3.
-// Tipos: escolha, multipla, escala, info, carregando, captura, mapa, projecao, vsl, oferta.
+// Tipos: escolha, multipla, escala, info, numero, hotspots, comparar, carregando, captura, mapa, projecao, vsl, oferta.
+// Interativos: numero (contador animado), hotspots (toque nos pontos da imagem), comparar (arrastar antes × depois).
 // "se": a tela só aparece quando a função devolve true (recebe as respostas).
 // Textos aceitam {nome}, {idade}, {pessoa} ("você" ou "ele/ela" se o teste for para um familiar).
 window.PASSOS = [
@@ -23,6 +24,18 @@ window.PASSOS = [
   { id: "crenca", tipo: "info", titulo: "Muita gente acha que é a idade. Não é.",
     texto: "Explique aqui, em 2 ou 3 frases simples, o mecanismo do problema (o que realmente está acontecendo).",
     fonte: "Cite o estudo real: autores, revista, ano." },
+
+  { id: "estudo", tipo: "numero", titulo: "Você não está sozinho(a)", valor: 37.5, sufixo: "%",
+    texto: "dos adultos acima de 50 anos relatam esse problema (troque pelo número REAL do estudo).",
+    fonte: "Autores, revista, ano, link do estudo." },
+
+  { id: "corpo", tipo: "hotspots", titulo: "Onde a sobrecarga acontece", img: "img/exemplo-corpo.svg",
+    pontos: [{ x: 50, y: 58, titulo: "Quadril", texto: "Explique o papel desta região no problema." },
+             { x: 44, y: 78, titulo: "Joelho", texto: "Explique o que acontece aqui." },
+             { x: 44, y: 93, titulo: "Pé", texto: "Explique o que acontece aqui." }] },
+
+  { id: "antesdepois", tipo: "comparar", titulo: "O que muda com o método", sub: "Arraste para comparar",
+    antes: "img/exemplo-antes.svg", depois: "img/exemplo-depois.svg", rotulos: ["Hoje", "Com o método"] },
 
   { id: "escala1", tipo: "escala", titulo: "Você concorda?", frase: "\"Sinto que meu corpo está mais travado do que deveria para a minha idade.\"" },
 
